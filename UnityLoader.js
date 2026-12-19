@@ -3434,9 +3434,8 @@ var UnityLoader = UnityLoader || {
             UnityLoader.scheduleBuildDownloadJob(e, "downloadAsmFramework", "asmFrameworkUrl"),
             UnityLoader.Job.schedule(e, "processAsmFramework", ["downloadAsmFramework", "processAsmCode", "setupIndexedDB"], UnityLoader.processAsmFrameworkJob)
         }
-        // UnityLoader.scheduleBuildDownloadJob(e, "downloadData", "dataUrl"),
-        if(typeof(e.totalFile) != undefined){
-            UnityLoader.scheduleBuildDownloadJobMulti(e, "downloadData","dataUrl");
+        if (typeof e.totalFile !== "undefined" && Number(e.totalFile) > 0) {
+            UnityLoader.scheduleBuildDownloadJobMulti(e, "downloadData", "dataUrl");
         } else {
             UnityLoader.scheduleBuildDownloadJob(e, "downloadData", "dataUrl");
         }

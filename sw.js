@@ -1,8 +1,8 @@
 /* THE REAL RUN offline/runtime cache. Same-origin Unity files are cached after successful downloads. */
-const CACHE='the-real-run-v3';
-const IMAGE_CACHE='the-real-run-covers-v1';
+const CACHE='the-real-run-v4';
+const IMAGE_CACHE='the-real-run-covers-v2';
 const BASE='/therealoness-builds-3/';
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll([BASE,BASE+'index.html',BASE+'UnityLoader.js?v=20192fix3'])));self.skipWaiting();});
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll([BASE,BASE+'index.html',BASE+'UnityLoader.js?v=20192fix4'])));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>![CACHE,IMAGE_CACHE].includes(k)).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener('fetch',event=>{
  const req=event.request;if(req.method!=='GET')return;

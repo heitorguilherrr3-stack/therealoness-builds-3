@@ -1,203 +1,114 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07111f">
-<title>Subway Surfers — The Real Run</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07111f"><title>THE REAL RUN — Subway Surfers</title>
 <style>
-:root{color-scheme:dark;--bg:#07111f;--panel:#0d1c2e;--blue:#27a9ff;--cyan:#5ee7ff;--yellow:#ffd43b;--muted:#9fb2c8}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 0%,#123c60 0,#07111f 52%,#030812 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#fff;overflow:hidden}
-body{display:flex;align-items:center;justify-content:center;padding:14px}
-.app{width:min(100%,1180px);height:min(100%,940px);display:flex;flex-direction:column;gap:12px}
-.topbar{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border:1px solid #ffffff16;background:#0b1a2bcc;backdrop-filter:blur(16px);border-radius:18px;box-shadow:0 12px 40px #0005}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.02em}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#5ce1ff,#1478ef);display:grid;place-items:center;color:#061324;font-size:19px;box-shadow:0 5px 20px #149eff55}.brand small{display:block;color:#8da9c3;font-size:10px;letter-spacing:.18em;font-weight:800;margin-top:1px}
-.status{display:flex;align-items:center;gap:8px;color:#a9bfd3;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#f6bd38;box-shadow:0 0 12px #f6bd38}
-.main{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
-.stage{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:22px;border:1px solid #ffffff20;background:#000;box-shadow:0 25px 70px #0008}
-.game-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
-#gameContainer{width:100%;height:100%;position:relative;overflow:hidden;background:#000}
-#gameContainer canvas{width:100%!important;height:100%!important;object-fit:contain;outline:none;touch-action:none}
-.loading{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#123e5b 0,#081525 58%,#050b13 100%);transition:opacity .45s,visibility .45s}
-.loading.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.logo{font-size:clamp(27px,5vw,48px);font-weight:1000;letter-spacing:-.06em;text-shadow:0 5px 25px #0008}.logo span{color:var(--yellow)}
-.sub{color:#a9c1d8;font-size:12px;letter-spacing:.2em;font-weight:800;margin-top:6px}
-.loaderbar{width:min(340px,85%);height:8px;border-radius:20px;background:#ffffff18;overflow:hidden;margin-top:28px;border:1px solid #ffffff12}
-#progress{height:100%;width:0;background:linear-gradient(90deg,#1889ff,#5ee7ff,#ffe05c);border-radius:20px;transition:width .2s}
-#loadText{margin-top:13px;color:#c4d8e9;font-size:12px}.percent{font-size:12px;color:#fff;font-weight:900;margin-top:7px;font-variant-numeric:tabular-nums}
-#err{display:none;max-width:460px;margin-top:18px;padding:12px 14px;border:1px solid #ff6b6b66;background:#5b171755;border-radius:12px;color:#ffc1c1;font-size:12px;line-height:1.5;white-space:pre-wrap}
-.side{display:flex;flex-direction:column;gap:12px;min-height:0}
-.card{border:1px solid #ffffff16;background:linear-gradient(145deg,#10243aee,#0a1727ee);border-radius:18px;padding:17px;box-shadow:0 12px 30px #0003}
-.card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;color:#c9e2f8}
-.card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{border:0;cursor:pointer;color:#fff;font:inherit;font-weight:800;border-radius:12px;padding:12px 10px;background:#ffffff12;transition:transform .15s,filter .15s,background .15s}
-button:active{transform:scale(.96)}button.primary{background:linear-gradient(135deg,#1598ff,#2464e8);box-shadow:0 8px 24px #167fff40}button.gold{background:linear-gradient(135deg,#ffe56b,#ffae22);color:#1a1b20;box-shadow:0 8px 24px #ffbf3540}button:disabled{opacity:.45;cursor:not-allowed}
-.full{grid-column:1/-1}
-.keylist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-.key{display:flex;align-items:center;gap:8px;color:#b7cbe0;font-size:11px}.key kbd{min-width:28px;text-align:center;padding:5px 7px;border-radius:7px;background:#ffffff12;border:1px solid #ffffff1b;color:#fff;font-weight:900}
-.footer{height:30px;flex:none;display:flex;align-items:center;justify-content:space-between;color:#718ba5;font-size:10px;padding:0 5px}
-.touch{display:none;position:absolute;z-index:4;inset:auto 12px 12px;justify-content:space-between;align-items:flex-end;pointer-events:none}
-.touchgroup{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,45px);gap:5px;pointer-events:auto}
-.touch button{padding:0;border-radius:13px;background:#06182ab9;border:1px solid #ffffff55;backdrop-filter:blur(8px);font-size:18px;touch-action:none;user-select:none}
-.touch .up{grid-column:2}.touch .left{grid-column:1;grid-row:2}.touch .down{grid-column:2;grid-row:2}.touch .right{grid-column:3;grid-row:2}
-.touch .board{width:52px;height:52px;border-radius:50%;background:#eabf28d9;color:#111;border:2px solid #fff8;pointer-events:auto}
-@media(max-width:800px){body{padding:7px}.app{height:100%;gap:7px}.topbar{height:48px;border-radius:14px;padding:0 12px}.main{display:block}.stage{height:100%;border-radius:17px}.side{display:none}.footer{display:none}.touch{display:flex}.brand{font-size:13px}.status{font-size:10px}}
-@media(min-width:801px){.stage{aspect-ratio:9/16;max-height:100%;justify-self:center;width:min(100%,calc((100vh - 130px)*.5625))}.main{grid-template-columns:minmax(0,1fr) 270px}.side{justify-content:flex-start}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#07111f;--panel:#10243a;--blue:#168cff;--cyan:#61e7ff;--gold:#ffd447;--muted:#a7bdd2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#174b75,#07111f 58%,#030812);color:#fff;font-family:Inter,system-ui,Arial;min-height:100vh}
+button{font:inherit;border:0;border-radius:13px;padding:12px 17px;font-weight:850;color:white;background:#ffffff16;cursor:pointer}button:active{transform:scale(.97)}button.primary{background:linear-gradient(135deg,#159cff,#245ee8)}button.gold{background:linear-gradient(135deg,#ffe66b,#ffad22);color:#17191d}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,4vw,48px);border-bottom:1px solid #ffffff16;background:#071525cc;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.brand{font-weight:1000;letter-spacing:.04em;display:flex;align-items:center;gap:11px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#5ce1ff,#1478ef);display:grid;place-items:center;color:#061324;font-size:20px}.brand small{display:block;font-size:9px;color:#91abc4;letter-spacing:.2em}
+main{width:min(1180px,calc(100% - 28px));margin:30px auto 60px}.hero{padding:28px 4px 24px}.eyebrow{font-size:11px;letter-spacing:.22em;color:#67dfff;font-weight:900}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1;margin:12px 0;letter-spacing:-.055em}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:640px;line-height:1.65;margin:0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.toolbar strong{font-size:14px;letter-spacing:.08em;text-transform:uppercase}.count{font-size:11px;color:#8eaac4}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.map{position:relative;min-height:190px;text-align:left;padding:0;overflow:hidden;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(145deg,#153b5c,#0a1829);transition:.2s;display:flex;flex-direction:column;justify-content:flex-end}
+.map:hover{border-color:#4bcfff;transform:translateY(-3px);box-shadow:0 14px 35px #0005}
+.map-art{position:absolute;inset:0;background:radial-gradient(circle at 78% 22%,#49c7ff66,transparent 30%),linear-gradient(135deg,#1b5681,#0b1c30 72%);opacity:.9}
+.map-art:after{content:"";position:absolute;inset:30% -10% -25%;background:repeating-linear-gradient(105deg,transparent 0 25px,#ffffff0c 26px 28px);transform:skewY(-8deg)}
+.map:nth-child(3n+2) .map-art{background:radial-gradient(circle at 70% 20%,#f8c35a66,transparent 30%),linear-gradient(135deg,#69502f,#17243a 75%)}
+.map:nth-child(3n+3) .map-art{background:radial-gradient(circle at 70% 20%,#9e8cff66,transparent 30%),linear-gradient(135deg,#453c7b,#111b31 75%)}
+.map-content{position:relative;padding:17px;background:linear-gradient(0deg,#06101eee,#06101e99 70%,transparent)}
+.map-tag{font-size:9px;color:#8de7ff;letter-spacing:.2em;font-weight:900}.map-name{font-size:23px;font-weight:1000;margin:5px 0 10px}.map-bottom{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#b6cadd}.play{background:#168cff;padding:8px 12px;border-radius:9px;color:#fff;font-weight:900}
+#gameView{display:none}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.gamebar h2{margin:0;font-size:18px}.gameactions{display:flex;gap:8px;flex-wrap:wrap}
+.stage{position:relative;width:min(100%,600px);height:min(75vh,900px);min-height:420px;margin:auto;background:#000;border:1px solid #ffffff28;border-radius:20px;overflow:hidden;box-shadow:0 25px 70px #0009}
+#gameContainer{position:absolute;inset:0}#gameContainer canvas{width:100%!important;height:100%!important;object-fit:contain;outline:none;touch-action:none}
+.loading{position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 35%,#164a70,#081525 70%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}.loading.hidden{display:none}
+.logo{font-size:clamp(28px,6vw,48px);font-weight:1000;letter-spacing:-.06em}.logo span{color:var(--gold)}.bar{height:8px;width:min(340px,85%);background:#ffffff20;border-radius:20px;margin-top:24px;overflow:hidden}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#168cff,#61e7ff,#ffe05c);transition:width .2s}
+#loadText{font-size:12px;color:#c4d8e9;margin-top:12px}#percent{font-size:12px;font-weight:900;margin-top:6px}#err{display:none;max-width:480px;margin-top:16px;color:#ffc2c2;background:#5b171755;border:1px solid #ff6b6b66;border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto}.controls button{min-width:48px;background:#0b2036;border:1px solid #ffffff25}
+.note{text-align:center;color:#8fa9c2;font-size:11px;margin-top:10px}
+@media(max-width:600px){header{height:58px}.hero{padding-top:18px}.stage{height:70vh;min-height:380px;border-radius:14px}.map{min-height:165px}}
+</style></head>
 <body>
-<div class="app">
-<header class="topbar">
-  <div class="brand"><div class="brandmark">▶</div><div>THE REAL RUN<small>SUBWAY SURFERS WEBGL</small></div></div>
-  <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Preparando jogo</span></div>
-</header>
-<main class="main">
-  <section class="stage" id="stage">
-    <div class="game-wrap"><div id="gameContainer" aria-label="Subway Surfers"></div></div>
-    <div class="loading" id="loading">
-      <div class="logo">SUBWAY <span>SURFERS</span></div>
-      <div class="sub">THE REAL RUN · UNITY WEBGL</div>
-      <div class="loaderbar"><div id="progress"></div></div>
-      <div id="loadText">Preparando arquivos do jogo…</div>
-      <div class="percent" id="percent">0%</div>
-      <div id="err"></div>
-    </div>
-    <div class="touch" aria-label="Controles de toque">
-      <div class="touchgroup">
-        <button class="up" data-key="ArrowUp" aria-label="Pular">▲</button>
-        <button class="left" data-key="ArrowLeft" aria-label="Esquerda">◀</button>
-        <button class="down" data-key="ArrowDown" aria-label="Rolar">▼</button>
-        <button class="right" data-key="ArrowRight" aria-label="Direita">▶</button>
-      </div>
-      <button class="board" data-key=" " aria-label="Hoverboard">⚡</button>
-    </div>
-  </section>
-  <aside class="side">
-    <section class="card"><h2>Jogo original em WebGL</h2><p>Build Unity 2019.2 carregada diretamente dos arquivos do repositório. O jogo roda no canvas; não é transmissão de vídeo.</p></section>
-    <section class="card"><h2>Controles</h2><p>Use as setas ou WASD. No celular, use os botões na tela ou deslize sobre o jogo.</p><div class="keylist"><div class="key"><kbd>←</kbd> Esquerda</div><div class="key"><kbd>→</kbd> Direita</div><div class="key"><kbd>↑</kbd> Pular</div><div class="key"><kbd>↓</kbd> Rolar</div><div class="key"><kbd>SPACE</kbd> Hoverboard</div></div></section>
-    <section class="card"><h2>Atalhos</h2><div class="actions"><button class="primary" id="fullscreen">Tela cheia</button><button id="restart">Reiniciar</button><button class="gold full" id="unlock">Desbloquear tudo</button></div><p id="unlockMsg" style="margin-top:10px">O desbloqueio é aplicado ao save local do jogo. Na primeira visita, jogue uma partida para criar o save.</p></section>
-  </aside>
+<header><div class="brand"><div class="mark">▶</div><div>THE REAL RUN<small>SUBWAY SURFERS WEBGL</small></div></div><div id="headerStatus" class="count">ESCOLHA SEU MAPA</div></header>
+<main>
+<section id="catalogView">
+ <div class="hero"><div class="eyebrow">SUBWAY SURFERS · UNITY WEBGL</div><h1>Escolha seu <span>destino.</span></h1><p>Selecione um mapa para iniciar sua corrida. Cada destino carrega sua própria build diretamente no navegador.</p></div>
+ <div class="toolbar"><strong>Catálogo de mapas</strong><span class="count">9 DESTINOS DISPONÍVEIS</span></div>
+ <div class="catalog" id="catalog">
+  <button class="map" data-map="rio" data-title="Rio"><span class="map-art"></span><span class="map-content"><span class="map-tag">BRASIL</span><span class="map-name">Rio</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+  <button class="map" data-map="bangkok" data-title="Bangkok"><span class="map-art"></span><span class="map-content"><span class="map-tag">TAILÂNDIA</span><span class="map-name">Bangkok</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+  <button class="map" data-map="berlin" data-title="Berlin"><span class="map-art"></span><span class="map-content"><span class="map-tag">ALEMANHA</span><span class="map-name">Berlin</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+  <button class="map" data-map="buenosaires" data-title="Buenos Aires"><span class="map-art"></span><span class="map-content"><span class="map-tag">ARGENTINA</span><span class="map-name">Buenos Aires</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+  <button class="map" data-map="havana" data-title="Havana"><span class="map-art"></span><span class="map-content"><span class="map-tag">CUBA</span><span class="map-name">Havana</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+  <button class="map" data-map="monaco" data-title="Monaco"><span class="map-art"></span><span class="map-content"><span class="map-tag">MÔNACO</span><span class="map-name">Monaco</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+  <button class="map" data-map="moscow" data-title="Moscow"><span class="map-art"></span><span class="map-content"><span class="map-tag">RÚSSIA</span><span class="map-name">Moscow</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+  <button class="map" data-map="venice" data-title="Venice"><span class="map-art"></span><span class="map-content"><span class="map-tag">ITÁLIA</span><span class="map-name">Venice</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+  <button class="map" data-map="winterholiday" data-title="Winter Holiday"><span class="map-art"></span><span class="map-content"><span class="map-tag">EDIÇÃO ESPECIAL</span><span class="map-name">Winter Holiday</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
+ </div>
+</section>
+<section id="gameView">
+ <div class="gamebar"><div><div class="eyebrow">DESTINO SELECIONADO</div><h2 id="mapTitle">Rio</h2></div><div class="gameactions"><button id="back">← Catálogo</button><button id="fullscreen" class="primary">Tela cheia</button><button id="restart">Reiniciar</button></div></div>
+ <div class="stage" id="stage"><div id="gameContainer"></div><div class="loading" id="loading"><div class="logo">SUBWAY <span>SURFERS</span></div><div class="bar"><i id="progress"></i></div><div id="loadText">Preparando arquivos do jogo…</div><div id="percent">0%</div><div id="err"></div></div></div>
+ <div class="controls"><button data-key="ArrowLeft">◀</button><button data-key="ArrowUp">▲</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button><button data-key=" ">⚡</button></div>
+ <div class="note">Setas / WASD para jogar · No celular, toque nos controles ou deslize na tela.</div>
+</section>
 </main>
-<footer class="footer"><span>UNITY WEBGL · WASM · BUILD 1.94.0</span><span>THE REAL RUN</span></footer>
-</div>
-<script src="./UnityLoader.js"></script>
-<script src="./unlock-all.js"></script>
 <script>
 (function(){
-  "use strict";
-  var BUILD_CONFIG = "game-assets/builds/rio/rio.json";
-  var gameInstance = null, started = false;
-  var loading = document.getElementById("loading");
-  var progress = document.getElementById("progress");
-  var percent = document.getElementById("percent");
-  var loadText = document.getElementById("loadText");
-  var err = document.getElementById("err");
-  var statusText = document.getElementById("statusText");
-  var statusDot = document.getElementById("statusDot");
-  var unlockMsg = document.getElementById("unlockMsg");
-
-  function setProgress(value, label){
-    var n = Math.max(0, Math.min(100, Math.round((Number(value)||0)*100)));
-    progress.style.width = n + "%";
-    percent.textContent = n + "%";
-    if(label) loadText.textContent = label;
-  }
-  function showError(message){
-    err.style.display = "block";
-    err.textContent = "Não foi possível iniciar o Unity WebGL.\n" + String(message || "Erro desconhecido") +
-      "\n\nConfira se o site está hospedado com os arquivos do repositório e tente atualizar a página.";
-    loadText.textContent = "Falha ao carregar";
-    statusText.textContent = "Falha no carregamento";
-    statusDot.style.background = "#ff6262";
-  }
-  function boot(){
-    if(started) return;
-    started = true;
-    statusText.textContent = "Carregando Unity";
-    setProgress(0, "Verificando save e preparando o Unity…");
-    var launch = function(){
-      try{
-        gameInstance = UnityLoader.instantiate("gameContainer", BUILD_CONFIG, {
-          onProgress: function(instance, value){
-            setProgress(value, value >= 1 ? "Finalizando…" : "Baixando e inicializando arquivos do jogo…");
-          },
-          onsuccess: function(module){
-            gameInstance = module && module.unityInstance ? module.unityInstance : gameInstance;
-            setProgress(1, "Jogo pronto!");
-            statusText.textContent = "Jogo carregado";
-            statusDot.style.background = "#46e58b";
-            window.setTimeout(function(){ loading.classList.add("hidden"); }, 450);
-            document.getElementById("unlock").disabled = false;
-          },
-          onerror: showError
-        });
-      }catch(e){ showError(e && e.message ? e.message : e); }
-    };
-    if(window.findSaveHashes && window.applyUnlockAll){
-      window.findSaveHashes().then(function(hashes){
-        if(hashes && hashes.length){
-          return window.applyUnlockAll().then(function(result){
-            unlockMsg.textContent = "Save atualizado automaticamente (" + result.hashes + ").";
-            launch();
-          }).catch(function(){ launch(); });
-        }
-        launch();
-      }).catch(launch);
-    }else launch();
-  }
-  document.getElementById("fullscreen").addEventListener("click", function(){
-    var target = document.getElementById("stage");
-    if(document.fullscreenElement){ document.exitFullscreen(); }
-    else if(target.requestFullscreen){ target.requestFullscreen().catch(function(){}); }
-  });
-  document.getElementById("restart").addEventListener("click", function(){ location.reload(); });
-  document.getElementById("unlock").addEventListener("click", function(){
-    if(!window.applyUnlockAll){ unlockMsg.textContent = "Script de save não foi carregado."; return; }
-    unlockMsg.textContent = "Verificando save…";
-    window.applyUnlockAll().then(function(result){
-      unlockMsg.textContent = "Tudo desbloqueado! (" + result.hashes + " save(s)). Reiniciando para aplicar…";
-      window.setTimeout(function(){ location.reload(); }, 900);
-    }).catch(function(e){
-      unlockMsg.textContent = e && e.code === "NO_SAVE"
-        ? "Ainda não há save. Jogue uma partida, aguarde o jogo salvar e tente novamente."
-        : "Não foi possível atualizar o save: " + (e && e.message ? e.message : e);
-    });
-  });
-  function sendKey(key, type){
-    var canvas = document.querySelector("#gameContainer canvas");
-    var target = canvas || document;
-    var code = key === " " ? "Space" : key;
-    var keyName = key === " " ? " " : key;
-    try{ target.focus(); }catch(e){}
-    target.dispatchEvent(new KeyboardEvent(type, {key:keyName,code:code,bubbles:true,cancelable:true}));
-  }
-  document.querySelectorAll("[data-key]").forEach(function(button){
-    var key = button.getAttribute("data-key");
-    button.addEventListener("pointerdown", function(e){ e.preventDefault(); button.setPointerCapture && button.setPointerCapture(e.pointerId); sendKey(key,"keydown"); });
-    ["pointerup","pointercancel","lostpointercapture"].forEach(function(eventName){
-      button.addEventListener(eventName, function(e){ e.preventDefault(); sendKey(key,"keyup"); });
-    });
-  });
-  document.addEventListener("keydown", function(e){
-    if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].indexOf(e.key)>=0) e.preventDefault();
-  }, {passive:false});
-  var touchStart = null, canvasArea = document.getElementById("stage");
-  canvasArea.addEventListener("touchstart", function(e){
-    if(e.target.closest && e.target.closest(".touch")) return;
-    var t=e.changedTouches[0]; touchStart={x:t.clientX,y:t.clientY};
-  }, {passive:true});
-  canvasArea.addEventListener("touchend", function(e){
-    if(!touchStart) return;
-    var t=e.changedTouches[0], dx=t.clientX-touchStart.x, dy=t.clientY-touchStart.y;
-    touchStart=null;
-    if(Math.max(Math.abs(dx),Math.abs(dy))<24) return;
-    var key=Math.abs(dx)>Math.abs(dy)?(dx<0?"ArrowLeft":"ArrowRight"):(dy<0?"ArrowUp":"ArrowDown");
-    sendKey(key,"keydown"); window.setTimeout(function(){sendKey(key,"keyup");},110);
-  }, {passive:true});
-  document.getElementById("unlock").disabled = false;
-  boot();
+ const BASE='/therealoness-builds-3/';
+ const configs={
+ rio:'game-assets/builds/rio/rio.alt.json',
+ bangkok:'game-assets/builds/bangkok/bangkok.json',
+ berlin:'game-assets/builds/berlin/berlin.alt.json',
+ buenosaires:'game-assets/builds/buenosaires/buenosaires.alt.json',
+ havana:'game-assets/builds/havana/havana.alt.json',
+ monaco:'game-assets/builds/monaco/monaco.alt.json',
+ moscow:'game-assets/builds/moscow/moscow.json',
+ venice:'game-assets/builds/venice/venice.alt.json',
+ winterholiday:'game-assets/builds/winterholiday/winterholiday.alt.json'
+ };
+ const catalog=document.getElementById('catalogView'), gameView=document.getElementById('gameView');
+ const headerStatus=document.getElementById('headerStatus'), loading=document.getElementById('loading');
+ const bar=document.getElementById('progress'), percent=document.getElementById('percent'), loadText=document.getElementById('loadText'), err=document.getElementById('err');
+ let instance=null, currentMap='', loaderPromise=null;
+ function setProgress(v,msg){const n=Math.max(0,Math.min(100,Math.round((Number(v)||0)*100)));bar.style.width=n+'%';percent.textContent=n+'%';if(msg)loadText.textContent=msg;}
+ function fail(msg){err.style.display='block';err.textContent='Não foi possível iniciar o Unity WebGL.\n'+msg+'\n\nConfira se UnityLoader.js e os arquivos do mapa estão acessíveis.';loadText.textContent='Falha ao carregar';headerStatus.textContent='ERRO NO JOGO';}
+ function loadLoader(){
+  if(window.UnityLoader) return Promise.resolve(window.UnityLoader);
+  if(loaderPromise)return loaderPromise;
+  loaderPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src=BASE+'UnityLoader.js?v=3';
+   script.onload=()=>{if(window.UnityLoader)resolve(window.UnityLoader);else reject(new Error('UnityLoader.js carregou, mas não criou window.UnityLoader.'));};
+   script.onerror=()=>reject(new Error('Não foi possível baixar '+script.src+' (verifique o caminho no GitHub Pages).'));
+   document.head.appendChild(script);
+  });return loaderPromise;
+ }
+ function start(map){
+  currentMap=map;const title=document.querySelector('[data-map="'+map+'"]').dataset.title;
+  catalog.style.display='none';gameView.style.display='block';document.getElementById('mapTitle').textContent=title;
+  headerStatus.textContent='CARREGANDO '+title.toUpperCase();loading.classList.remove('hidden');err.style.display='none';setProgress(0,'Carregando UnityLoader…');
+  document.getElementById('gameContainer').innerHTML='';
+  loadLoader().then(Unity=>{
+   setProgress(.04,'Preparando build de '+title+'…');
+   const cfg=BASE+configs[map];
+   instance=Unity.instantiate('gameContainer',cfg,{
+    onProgress:(inst,v)=>setProgress(v,'Baixando e inicializando '+title+'…'),
+    onsuccess:()=>{setProgress(1,'Jogo pronto!');headerStatus.textContent=title.toUpperCase()+' · ONLINE';setTimeout(()=>loading.classList.add('hidden'),450);},
+    onerror:(e)=>fail(typeof e==='string'?e:(e&&e.message)||'Erro ao inicializar a build.')
+   });
+  }).catch(e=>fail(e.message||e));
+ }
+ document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.map)));
+ document.getElementById('back').addEventListener('click',()=>{location.reload();});
+ document.getElementById('restart').addEventListener('click',()=>{if(currentMap)start(currentMap);});
+ document.getElementById('fullscreen').addEventListener('click',()=>{const el=document.getElementById('stage');if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});});
+ function key(k,t){const c=document.querySelector('#gameContainer canvas')||document;try{c.focus()}catch(e){}c.dispatchEvent(new KeyboardEvent(t,{key:k===' '?' ':k,code:k===' '?'Space':k,bubbles:true,cancelable:true}));}
+ document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();key(k,'keydown')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>key(k,'keyup')));});
+ document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault()},{passive:false});
+ let touch=null;const stage=document.getElementById('stage');stage.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY}},{passive:true});
+ stage.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;touch=null;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;const k=Math.abs(dx)>Math.abs(dy)?(dx<0?'ArrowLeft':'ArrowRight'):(dy<0?'ArrowUp':'ArrowDown');key(k,'keydown');setTimeout(()=>key(k,'keyup'),110)},{passive:true});
 })();
 </script>
-</body>
-</html>
+</body></html>

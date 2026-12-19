@@ -2,113 +2,113 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07111f"><title>THE REAL RUN — Subway Surfers</title>
+<meta name="theme-color" content="#0b1020"><title>THE REAL RUN — Explore Subway Surfers</title>
 <style>
-:root{color-scheme:dark;--bg:#07111f;--panel:#10243a;--blue:#168cff;--cyan:#61e7ff;--gold:#ffd447;--muted:#a7bdd2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#174b75,#07111f 58%,#030812);color:#fff;font-family:Inter,system-ui,Arial;min-height:100vh}
-button{font:inherit;border:0;border-radius:13px;padding:12px 17px;font-weight:850;color:white;background:#ffffff16;cursor:pointer}button:active{transform:scale(.97)}button.primary{background:linear-gradient(135deg,#159cff,#245ee8)}button.gold{background:linear-gradient(135deg,#ffe66b,#ffad22);color:#17191d}
-header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,4vw,48px);border-bottom:1px solid #ffffff16;background:#071525cc;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
-.brand{font-weight:1000;letter-spacing:.04em;display:flex;align-items:center;gap:11px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#5ce1ff,#1478ef);display:grid;place-items:center;color:#061324;font-size:20px}.brand small{display:block;font-size:9px;color:#91abc4;letter-spacing:.2em}
-main{width:min(1180px,calc(100% - 28px));margin:30px auto 60px}.hero{padding:28px 4px 24px}.eyebrow{font-size:11px;letter-spacing:.22em;color:#67dfff;font-weight:900}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1;margin:12px 0;letter-spacing:-.055em}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:640px;line-height:1.65;margin:0}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}.toolbar strong{font-size:14px;letter-spacing:.08em;text-transform:uppercase}.count{font-size:11px;color:#8eaac4}
-.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.map{position:relative;min-height:190px;text-align:left;padding:0;overflow:hidden;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(145deg,#153b5c,#0a1829);transition:.2s;display:flex;flex-direction:column;justify-content:flex-end}
-.map:hover{border-color:#4bcfff;transform:translateY(-3px);box-shadow:0 14px 35px #0005}
-.map-art{position:absolute;inset:0;background:radial-gradient(circle at 78% 22%,#49c7ff66,transparent 30%),linear-gradient(135deg,#1b5681,#0b1c30 72%);opacity:.9}
-.map-art:after{content:"";position:absolute;inset:30% -10% -25%;background:repeating-linear-gradient(105deg,transparent 0 25px,#ffffff0c 26px 28px);transform:skewY(-8deg)}
-.map:nth-child(3n+2) .map-art{background:radial-gradient(circle at 70% 20%,#f8c35a66,transparent 30%),linear-gradient(135deg,#69502f,#17243a 75%)}
-.map:nth-child(3n+3) .map-art{background:radial-gradient(circle at 70% 20%,#9e8cff66,transparent 30%),linear-gradient(135deg,#453c7b,#111b31 75%)}
-.map-content{position:relative;padding:17px;background:linear-gradient(0deg,#06101eee,#06101e99 70%,transparent)}
-.map-tag{font-size:9px;color:#8de7ff;letter-spacing:.2em;font-weight:900}.map-name{font-size:23px;font-weight:1000;margin:5px 0 10px}.map-bottom{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#b6cadd}.play{background:#168cff;padding:8px 12px;border-radius:9px;color:#fff;font-weight:900}
-#gameView{display:none}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.gamebar h2{margin:0;font-size:18px}.gameactions{display:flex;gap:8px;flex-wrap:wrap}
-.stage{position:relative;width:min(100%,600px);height:min(75vh,900px);min-height:420px;margin:auto;background:#000;border:1px solid #ffffff28;border-radius:20px;overflow:hidden;box-shadow:0 25px 70px #0009}
-#gameContainer{position:absolute;inset:0}#gameContainer canvas{width:100%!important;height:100%!important;object-fit:contain;outline:none;touch-action:none}
-.loading{position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 35%,#164a70,#081525 70%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}.loading.hidden{display:none}
-.logo{font-size:clamp(28px,6vw,48px);font-weight:1000;letter-spacing:-.06em}.logo span{color:var(--gold)}.bar{height:8px;width:min(340px,85%);background:#ffffff20;border-radius:20px;margin-top:24px;overflow:hidden}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#168cff,#61e7ff,#ffe05c);transition:width .2s}
-#loadText{font-size:12px;color:#c4d8e9;margin-top:12px}#percent{font-size:12px;font-weight:900;margin-top:6px}#err{display:none;max-width:480px;margin-top:16px;color:#ffc2c2;background:#5b171755;border:1px solid #ff6b6b66;border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap}
-.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto}.controls button{min-width:48px;background:#0b2036;border:1px solid #ffffff25}
-.note{text-align:center;color:#8fa9c2;font-size:11px;margin-top:10px}
-@media(max-width:600px){header{height:58px}.hero{padding-top:18px}.stage{height:70vh;min-height:380px;border-radius:14px}.map{min-height:165px}}
-</style></head>
+:root{color-scheme:dark;--bg:#090e1b;--surface:#111a2b;--surface2:#17243a;--line:#ffffff12;--muted:#9eacc1;--text:#f5f7fb;--blue:#5b9cff;--cyan:#7de4ff;--gold:#ffd36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1d3158 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1420px;margin:auto;padding:0 34px}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:20;background:#090e1be8;backdrop-filter:blur(20px)}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white;font-weight:950;letter-spacing:.045em;font-size:15px}.brand-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#9cecff,#448bff 58%,#6759e8);color:#061225;box-shadow:0 7px 24px #438fff55;font-size:20px}.brand small{display:block;color:#8797b0;font-size:9px;letter-spacing:.23em;margin-top:2px}.navlinks{display:flex;gap:27px;align-items:center}.navlinks a{color:#aab6c9;text-decoration:none;font-size:12px;font-weight:700}.navlinks a.active,.navlinks a:hover{color:#fff}.nav-right{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:11px;font-weight:800;color:#c7d2e3;background:#ffffff08}
+main{padding-bottom:80px}.hero{position:relative;overflow:hidden;margin:34px 0 38px;border:1px solid #ffffff18;border-radius:28px;min-height:320px;background:linear-gradient(110deg,#152b4b 0%,#14223a 48%,#10172a 100%);box-shadow:0 24px 80px #0004}
+.hero:before{content:"";position:absolute;width:520px;height:520px;right:-70px;top:-150px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#75e8ff8a 0,#438bff55 28%,#4c5fe633 47%,transparent 69%);filter:blur(5px)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101c30 0%,#101c30ed 37%,#101c3040 75%,transparent),repeating-linear-gradient(130deg,transparent 0 32px,#ffffff06 33px 34px);pointer-events:none}
+.hero-art{position:absolute;right:4%;top:0;height:100%;width:43%;display:flex;align-items:center;justify-content:center;z-index:1}
+.track{width:250px;height:290px;position:relative;transform:perspective(500px) rotateY(-22deg) rotateZ(8deg);background:linear-gradient(90deg,#233c62,#4b75a8 48%,#172a49);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);filter:drop-shadow(0 22px 22px #0008)}
+.track:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 38px,#d8f5ff45 39px 41px),linear-gradient(90deg,transparent 48%,#e9f8ff 49% 51%,transparent 52%)}
+.track:after{content:"";position:absolute;left:23%;right:23%;top:0;bottom:0;background:linear-gradient(90deg,#07122588,#ffffff15,#07122588)}
+.hero-copy{position:relative;z-index:2;padding:43px 48px;max-width:660px}.eyebrow{font-size:10px;letter-spacing:.24em;color:#83dcff;font-weight:950}.hero h1{font-size:clamp(36px,5.2vw,64px);line-height:.98;letter-spacing:-.065em;margin:16px 0 14px;font-weight:1000}.hero h1 span{background:linear-gradient(90deg,#fff,#9edfff 58%,#b6b2ff);background-clip:text;color:transparent}.hero p{max-width:490px;color:#b4c2d7;font-size:13px;line-height:1.75;margin:0 0 23px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #ffffff1b;border-radius:12px;padding:12px 17px;background:#ffffff0b;font-size:11px;font-weight:900;transition:.18s}.btn:hover{transform:translateY(-2px);background:#ffffff17}.btn.primary{background:linear-gradient(135deg,#66caff,#4c83ff);border:0;color:#071426;box-shadow:0 9px 26px #438cff55}.btn.primary:hover{filter:brightness(1.08)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 18px}.section-head h2{font-size:21px;letter-spacing:-.035em;margin:5px 0 0}.section-head p{color:var(--muted);font-size:11px;margin:7px 0 0}.tools{display:flex;align-items:center;gap:9px;margin-bottom:18px}.search{height:42px;max-width:330px;flex:1;display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#ffffff08;border-radius:12px;padding:0 13px}.search span{color:#8798b2}.search input{width:100%;background:none;border:0;outline:0;color:white;font-size:12px}.search input::placeholder{color:#7889a2}.filter{height:42px;border:1px solid var(--line);background:#ffffff08;border-radius:12px;padding:0 13px;color:#b9c6d9;font-size:11px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.map-card{position:relative;min-height:218px;overflow:hidden;border-radius:19px;border:1px solid #ffffff17;background:#111c30;text-align:left;padding:0;isolation:isolate;transition:transform .2s,border-color .2s,box-shadow .2s}.map-card:hover{transform:translateY(-4px);border-color:#7bdfff8a;box-shadow:0 18px 40px #0007}.map-scene{position:absolute;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(145deg,var(--c1),var(--c2) 65%,#10182b)}
+.map-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 23%,#ffffff5c,transparent 25%),linear-gradient(180deg,transparent 35%,#080e1bd9 100%)}
+.map-scene:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:75%;transform:perspective(240px) rotateX(48deg);background:repeating-linear-gradient(90deg,transparent 0 54px,#d8efff25 55px 57px),repeating-linear-gradient(0deg,transparent 0 35px,#d8efff22 36px 38px);border-top:2px solid #d9f4ff55}
+.skyline{position:absolute;bottom:31%;left:7%;right:7%;height:55%;display:flex;align-items:end;gap:5px;opacity:.58}.skyline i{display:block;flex:1;height:var(--h);background:linear-gradient(90deg,#09172b,#9bc4e855 50%,#142640);border:1px solid #ffffff22;border-bottom:0;border-radius:3px 3px 0 0;box-shadow:inset 4px 0 9px #fff1}
+.map-card:nth-child(3n+2) .skyline i{background:linear-gradient(90deg,#322b39,#e6c17c66 50%,#443448)}.map-card:nth-child(3n) .skyline i{background:linear-gradient(90deg,#202b50,#a8b5ff66 50%,#26315a)}
+.card-info{position:absolute;inset:auto 0 0;padding:18px;background:linear-gradient(0deg,#080e1bf2,#080e1b88 75%,transparent)}.map-meta{display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#8de4ff}.map-name{font-size:22px;font-weight:950;letter-spacing:-.04em;margin:6px 0 10px}.card-foot{display:flex;align-items:center;justify-content:space-between;color:#afbed2;font-size:10px}.launch{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:900}.launch b{width:24px;height:24px;border-radius:8px;background:#ffffff20;display:grid;place-items:center;font-size:12px}
+.empty{display:none;padding:35px;text-align:center;color:var(--muted);border:1px dashed #ffffff2b;border-radius:16px;font-size:13px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:#74839b;font-size:10px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#gameView{display:none;padding-top:26px}.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.game-top h2{margin:4px 0 0;font-size:22px}.game-actions{display:flex;gap:8px;flex-wrap:wrap}.stage{position:relative;width:min(100%,760px);height:min(74vh,900px);min-height:430px;margin:auto;background:#000;border:1px solid #ffffff24;border-radius:19px;overflow:hidden;box-shadow:0 28px 80px #0009}#gameContainer{position:absolute;inset:0}#gameContainer canvas{width:100%!important;height:100%!important;object-fit:contain;outline:none;touch-action:none}.loading{position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 35%,#1c4771,#0a1221 72%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}.loading.hidden{display:none}.load-logo{font-size:clamp(28px,6vw,48px);font-weight:1000;letter-spacing:-.06em}.load-logo span{color:var(--gold)}.bar{height:7px;width:min(340px,85%);background:#ffffff20;border-radius:20px;margin-top:24px;overflow:hidden}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#168cff,#61e7ff,#ffe05c);transition:width .2s}#loadText{font-size:12px;color:#c4d8e9;margin-top:12px}#percent{font-size:12px;font-weight:900;margin-top:6px}#err{display:none;max-width:490px;margin-top:16px;color:#ffc2c2;background:#5b171755;border:1px solid #ff6b6b66;border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap}.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto}.controls button{min-width:46px;background:#111d31;border:1px solid #ffffff24;border-radius:11px;padding:11px 15px}.hint{text-align:center;color:#8798b2;font-size:10px;margin:12px}
+@media(max-width:850px){.shell{padding:0 20px}.navlinks{display:none}.hero{min-height:290px}.hero-copy{padding:36px 30px}.hero-art{right:-10%;opacity:.7}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{height:64px}.shell{padding:0 14px}.hero{margin:18px 0 30px;border-radius:20px;min-height:330px}.hero-copy{padding:29px 22px}.hero-art{width:55%;right:-24%;top:40px;opacity:.42}.hero:after{background:linear-gradient(90deg,#101c30 0%,#101c30e8 62%,#101c3070 100%)}.hero h1{font-size:42px}.hero p{font-size:12px}.section-head{align-items:start;flex-direction:column}.tools{width:100%}.search{max-width:none}.grid{grid-template-columns:1fr 1fr;gap:9px}.map-card{min-height:175px;border-radius:15px}.card-info{padding:12px}.map-name{font-size:17px}.map-meta{font-size:8px}.card-foot{font-size:9px}.launch b{width:21px;height:21px}.stage{height:69vh;min-height:370px;border-radius:14px}.pill{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
 <body>
-<header><div class="brand"><div class="mark">▶</div><div>THE REAL RUN<small>SUBWAY SURFERS WEBGL</small></div></div><div id="headerStatus" class="count">ESCOLHA SEU MAPA</div></header>
-<main>
+<header><div class="shell nav">
+<a class="brand" href="#" id="home"><span class="brand-icon">▶</span><span>THE REAL RUN<small>SUBWAY SURFERS ARCHIVE</small></span></a>
+<nav class="navlinks"><a class="active" href="#maps">Explorar mapas</a><a href="#about">Sobre</a></nav>
+<div class="nav-right"><span class="pill">● BUILD 1.94.0</span><span class="pill">WEBGL PLAYER</span></div>
+</div></header>
+<main class="shell">
 <section id="catalogView">
- <div class="hero"><div class="eyebrow">SUBWAY SURFERS · UNITY WEBGL</div><h1>Escolha seu <span>destino.</span></h1><p>Selecione um mapa para iniciar sua corrida. Cada destino carrega sua própria build diretamente no navegador.</p></div>
- <div class="toolbar"><strong>Catálogo de mapas</strong><span class="count">9 DESTINOS DISPONÍVEIS</span></div>
- <div class="catalog" id="catalog">
-  <button class="map" data-map="rio" data-title="Rio"><span class="map-art"></span><span class="map-content"><span class="map-tag">BRASIL</span><span class="map-name">Rio</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
-  <button class="map" data-map="bangkok" data-title="Bangkok"><span class="map-art"></span><span class="map-content"><span class="map-tag">TAILÂNDIA</span><span class="map-name">Bangkok</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
-  <button class="map" data-map="berlin" data-title="Berlin"><span class="map-art"></span><span class="map-content"><span class="map-tag">ALEMANHA</span><span class="map-name">Berlin</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
-  <button class="map" data-map="buenosaires" data-title="Buenos Aires"><span class="map-art"></span><span class="map-content"><span class="map-tag">ARGENTINA</span><span class="map-name">Buenos Aires</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
-  <button class="map" data-map="havana" data-title="Havana"><span class="map-art"></span><span class="map-content"><span class="map-tag">CUBA</span><span class="map-name">Havana</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
-  <button class="map" data-map="monaco" data-title="Monaco"><span class="map-art"></span><span class="map-content"><span class="map-tag">MÔNACO</span><span class="map-name">Monaco</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
-  <button class="map" data-map="moscow" data-title="Moscow"><span class="map-art"></span><span class="map-content"><span class="map-tag">RÚSSIA</span><span class="map-name">Moscow</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
-  <button class="map" data-map="venice" data-title="Venice"><span class="map-art"></span><span class="map-content"><span class="map-tag">ITÁLIA</span><span class="map-name">Venice</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
-  <button class="map" data-map="winterholiday" data-title="Winter Holiday"><span class="map-art"></span><span class="map-content"><span class="map-tag">EDIÇÃO ESPECIAL</span><span class="map-name">Winter Holiday</span><span class="map-bottom"><span>Subway Surfers 1.94.0</span><span class="play">JOGAR →</span></span></span></button>
- </div>
+<div class="hero"><div class="hero-art"><div class="track"></div></div><div class="hero-copy"><div class="eyebrow">THE SUBWAY SURFERS COLLECTION</div><h1>Run the world.<br><span>One map at a time.</span></h1><p>Reviva destinos de Subway Surfers em uma coleção feita para explorar. Escolha seu cenário favorito e entre direto na corrida pelo navegador.</p><div class="hero-actions"><button class="btn primary" onclick="document.getElementById('maps').scrollIntoView({behavior:'smooth'})">Explorar mapas <span>↗</span></button><button class="btn" id="randomMap">Surpreenda-me ✦</button></div></div></div>
+<section id="maps">
+<div class="section-head"><div><div class="eyebrow">DESTINOS DISPONÍVEIS</div><h2>Escolha para onde correr</h2><p>Selecione um mapa para abrir sua build no navegador.</p></div><div class="pill" id="mapCount">09 MAPAS</div></div>
+<div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar um mapa..." autocomplete="off"></label><button class="filter" id="clearSearch">Limpar ×</button></div>
+<div class="grid" id="mapGrid">
+<button class="map-card" data-map="rio" data-title="Rio"><span class="map-scene" style="--c1:#1c7192;--c2:#172c50"></span><span class="skyline"><i style="--h:48%"></i><i style="--h:78%"></i><i style="--h:60%"></i><i style="--h:94%"></i><i style="--h:57%"></i><i style="--h:73%"></i></span><span class="card-info"><span class="map-meta"><span>BRASIL</span><span>01 / 09</span></span><span class="map-name">Rio</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+<button class="map-card" data-map="bangkok" data-title="Bangkok"><span class="map-scene" style="--c1:#9a7043;--c2:#3c3151"></span><span class="skyline"><i style="--h:66%"></i><i style="--h:86%"></i><i style="--h:54%"></i><i style="--h:96%"></i><i style="--h:71%"></i><i style="--h:59%"></i></span><span class="card-info"><span class="map-meta"><span>TAILÂNDIA</span><span>02 / 09</span></span><span class="map-name">Bangkok</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+<button class="map-card" data-map="berlin" data-title="Berlin"><span class="map-scene" style="--c1:#526e8b;--c2:#202d4b"></span><span class="skyline"><i style="--h:52%"></i><i style="--h:72%"></i><i style="--h:89%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:49%"></i></span><span class="card-info"><span class="map-meta"><span>ALEMANHA</span><span>03 / 09</span></span><span class="map-name">Berlin</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+<button class="map-card" data-map="buenosaires" data-title="Buenos Aires"><span class="map-scene" style="--c1:#478c9a;--c2:#29375c"></span><span class="skyline"><i style="--h:74%"></i><i style="--h:53%"></i><i style="--h:91%"></i><i style="--h:65%"></i><i style="--h:80%"></i><i style="--h:50%"></i></span><span class="card-info"><span class="map-meta"><span>ARGENTINA</span><span>04 / 09</span></span><span class="map-name">Buenos Aires</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+<button class="map-card" data-map="havana" data-title="Havana"><span class="map-scene" style="--c1:#b77b53;--c2:#384b60"></span><span class="skyline"><i style="--h:57%"></i><i style="--h:82%"></i><i style="--h:65%"></i><i style="--h:90%"></i><i style="--h:54%"></i><i style="--h:70%"></i></span><span class="card-info"><span class="map-meta"><span>CUBA</span><span>05 / 09</span></span><span class="map-name">Havana</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+<button class="map-card" data-map="monaco" data-title="Monaco"><span class="map-scene" style="--c1:#6579b2;--c2:#252c54"></span><span class="skyline"><i style="--h:50%"></i><i style="--h:77%"></i><i style="--h:62%"></i><i style="--h:94%"></i><i style="--h:74%"></i><i style="--h:56%"></i></span><span class="card-info"><span class="map-meta"><span>MÔNACO</span><span>06 / 09</span></span><span class="map-name">Monaco</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+<button class="map-card" data-map="moscow" data-title="Moscow"><span class="map-scene" style="--c1:#56678c;--c2:#27324d"></span><span class="skyline"><i style="--h:75%"></i><i style="--h:57%"></i><i style="--h:92%"></i><i style="--h:70%"></i><i style="--h:83%"></i><i style="--h:53%"></i></span><span class="card-info"><span class="map-meta"><span>RÚSSIA</span><span>07 / 09</span></span><span class="map-name">Moscow</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+<button class="map-card" data-map="venice" data-title="Venice"><span class="map-scene" style="--c1:#4a8d9d;--c2:#273d60"></span><span class="skyline"><i style="--h:52%"></i><i style="--h:73%"></i><i style="--h:87%"></i><i style="--h:60%"></i><i style="--h:80%"></i><i style="--h:55%"></i></span><span class="card-info"><span class="map-meta"><span>ITÁLIA</span><span>08 / 09</span></span><span class="map-name">Venice</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+<button class="map-card" data-map="winterholiday" data-title="Winter Holiday"><span class="map-scene" style="--c1:#6284b5;--c2:#263b61"></span><span class="skyline"><i style="--h:55%"></i><i style="--h:84%"></i><i style="--h:67%"></i><i style="--h:94%"></i><i style="--h:58%"></i><i style="--h:77%"></i></span><span class="card-info"><span class="map-meta"><span>EDIÇÃO ESPECIAL</span><span>09 / 09</span></span><span class="map-name">Winter Holiday</span><span class="card-foot"><span>Subway Surfers</span><span class="launch">Jogar <b>↗</b></span></span></span></button>
+</div><div class="empty" id="empty">Nenhum mapa encontrado. Tente outra busca.</div>
+</section>
 </section>
 <section id="gameView">
- <div class="gamebar"><div><div class="eyebrow">DESTINO SELECIONADO</div><h2 id="mapTitle">Rio</h2></div><div class="gameactions"><button id="back">← Catálogo</button><button id="fullscreen" class="primary">Tela cheia</button><button id="restart">Reiniciar</button></div></div>
- <div class="stage" id="stage"><div id="gameContainer"></div><div class="loading" id="loading"><div class="logo">SUBWAY <span>SURFERS</span></div><div class="bar"><i id="progress"></i></div><div id="loadText">Preparando arquivos do jogo…</div><div id="percent">0%</div><div id="err"></div></div></div>
- <div class="controls"><button data-key="ArrowLeft">◀</button><button data-key="ArrowUp">▲</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button><button data-key=" ">⚡</button></div>
- <div class="note">Setas / WASD para jogar · No celular, toque nos controles ou deslize na tela.</div>
+<div class="game-top"><div><div class="eyebrow">SEU DESTINO</div><h2 id="mapTitle">Rio</h2></div><div class="game-actions"><button class="btn" id="back">← Voltar aos mapas</button><button class="btn primary" id="fullscreen">Tela cheia</button><button class="btn" id="restart">Reiniciar</button></div></div>
+<div class="stage" id="stage"><div id="gameContainer"></div><div class="loading" id="loading"><div class="load-logo">SUBWAY <span>SURFERS</span></div><div class="bar"><i id="progress"></i></div><div id="loadText">Preparando arquivos do jogo…</div><div id="percent">0%</div><div id="err"></div></div></div>
+<div class="controls"><button data-key="ArrowLeft">◀</button><button data-key="ArrowUp">▲</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button><button data-key=" ">⚡</button></div><div class="hint">Setas ou WASD no computador · Botões e gestos no celular</div>
 </section>
 </main>
+<footer id="about"><div class="shell foot"><span>THE REAL RUN · SUBWAY SURFERS WEBGL COLLECTION</span><span>Projeto independente · Build assets do repositório</span></div></footer>
 <script>
 (function(){
  const BASE='/therealoness-builds-3/';
- const configs={
- rio:'game-assets/builds/rio/rio.alt.json',
- bangkok:'game-assets/builds/bangkok/bangkok.json',
- berlin:'game-assets/builds/berlin/berlin.alt.json',
- buenosaires:'game-assets/builds/buenosaires/buenosaires.alt.json',
- havana:'game-assets/builds/havana/havana.alt.json',
- monaco:'game-assets/builds/monaco/monaco.alt.json',
- moscow:'game-assets/builds/moscow/moscow.json',
- venice:'game-assets/builds/venice/venice.alt.json',
- winterholiday:'game-assets/builds/winterholiday/winterholiday.alt.json'
- };
- const catalog=document.getElementById('catalogView'), gameView=document.getElementById('gameView');
- const headerStatus=document.getElementById('headerStatus'), loading=document.getElementById('loading');
- const bar=document.getElementById('progress'), percent=document.getElementById('percent'), loadText=document.getElementById('loadText'), err=document.getElementById('err');
- let instance=null, currentMap='', loaderPromise=null;
+ const configs={rio:'game-assets/builds/rio/rio.alt.json',bangkok:'game-assets/builds/bangkok/bangkok.json',berlin:'game-assets/builds/berlin/berlin.alt.json',buenosaires:'game-assets/builds/buenosaires/buenosaires.alt.json',havana:'game-assets/builds/havana/havana.alt.json',monaco:'game-assets/builds/monaco/monaco.alt.json',moscow:'game-assets/builds/moscow/moscow.json',venice:'game-assets/builds/venice/venice.alt.json',winterholiday:'game-assets/builds/winterholiday/winterholiday.alt.json'};
+ const catalog=document.getElementById('catalogView'),gameView=document.getElementById('gameView'),loading=document.getElementById('loading'),bar=document.getElementById('progress'),percent=document.getElementById('percent'),loadText=document.getElementById('loadText'),err=document.getElementById('err'),header=document.querySelector('.nav-right');
+ let instance=null,currentMap='',loaderPromise=null;
  function setProgress(v,msg){const n=Math.max(0,Math.min(100,Math.round((Number(v)||0)*100)));bar.style.width=n+'%';percent.textContent=n+'%';if(msg)loadText.textContent=msg;}
- function fail(msg){err.style.display='block';err.textContent='Não foi possível iniciar o Unity WebGL.\n'+msg+'\n\nConfira se UnityLoader.js e os arquivos do mapa estão acessíveis.';loadText.textContent='Falha ao carregar';headerStatus.textContent='ERRO NO JOGO';}
+ function fail(msg){err.style.display='block';err.textContent='Não foi possível iniciar o Unity WebGL.\n'+msg+'\n\nConfirme se os arquivos da build estão publicados.';loadText.textContent='Falha ao carregar';}
  function loadLoader(){
-  if(window.UnityLoader) return Promise.resolve(window.UnityLoader);
+  if(window.UnityLoader&&typeof window.UnityLoader.instantiate==='function')return Promise.resolve(window.UnityLoader);
   if(loaderPromise)return loaderPromise;
   loaderPromise=new Promise((resolve,reject)=>{
-   const script=document.createElement('script');script.src=BASE+'UnityLoader.js?v=3';
-   script.onload=()=>{if(window.UnityLoader)resolve(window.UnityLoader);else reject(new Error('UnityLoader.js carregou, mas não criou window.UnityLoader.'));};
-   script.onerror=()=>reject(new Error('Não foi possível baixar '+script.src+' (verifique o caminho no GitHub Pages).'));
+   const script=document.createElement('script');script.src=BASE+'UnityLoader.js?v=20192fix';
+   script.onload=()=>{if(window.UnityLoader&&typeof window.UnityLoader.instantiate==='function')resolve(window.UnityLoader);else reject(new Error('O UnityLoader foi baixado, mas não expôs a função instantiate.'));};
+   script.onerror=()=>reject(new Error('Falha ao baixar '+script.src));
    document.head.appendChild(script);
   });return loaderPromise;
  }
  function start(map){
-  currentMap=map;const title=document.querySelector('[data-map="'+map+'"]').dataset.title;
+  currentMap=map;const card=document.querySelector('[data-map="'+map+'"]'),title=card.dataset.title;
   catalog.style.display='none';gameView.style.display='block';document.getElementById('mapTitle').textContent=title;
-  headerStatus.textContent='CARREGANDO '+title.toUpperCase();loading.classList.remove('hidden');err.style.display='none';setProgress(0,'Carregando UnityLoader…');
-  document.getElementById('gameContainer').innerHTML='';
+  loading.classList.remove('hidden');err.style.display='none';setProgress(0,'Carregando Unity 2019.2…');document.getElementById('gameContainer').innerHTML='';
   loadLoader().then(Unity=>{
-   setProgress(.04,'Preparando build de '+title+'…');
-   const cfg=BASE+configs[map];
-   instance=Unity.instantiate('gameContainer',cfg,{
-    onProgress:(inst,v)=>setProgress(v,'Baixando e inicializando '+title+'…'),
-    onsuccess:()=>{setProgress(1,'Jogo pronto!');headerStatus.textContent=title.toUpperCase()+' · ONLINE';setTimeout(()=>loading.classList.add('hidden'),450);},
-    onerror:(e)=>fail(typeof e==='string'?e:(e&&e.message)||'Erro ao inicializar a build.')
+   setProgress(.03,'Preparando '+title+'…');
+   instance=Unity.instantiate('gameContainer',BASE+configs[map],{
+    onProgress:(inst,v)=>setProgress(v,'Carregando arquivos de '+title+'…'),
+    onsuccess:()=>{setProgress(1,'Jogo pronto!');setTimeout(()=>loading.classList.add('hidden'),500);},
+    onerror:e=>fail(typeof e==='string'?e:(e&&e.message)||'Erro na build Unity.')
    });
-  }).catch(e=>fail(e.message||e));
+  }).catch(e=>fail(e.message||String(e)));
  }
- document.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.map)));
- document.getElementById('back').addEventListener('click',()=>{location.reload();});
+ document.querySelectorAll('.map-card').forEach(b=>b.addEventListener('click',()=>start(b.dataset.map)));
+ document.getElementById('randomMap').addEventListener('click',()=>{const cards=[...document.querySelectorAll('.map-card')];start(cards[Math.floor(Math.random()*cards.length)].dataset.map);});
+ const search=document.getElementById('search'),cards=[...document.querySelectorAll('.map-card')];
+ function filter(){const q=search.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(c.dataset.title+' '+c.textContent).toLowerCase().includes(q);c.style.display=ok?'block':'none';if(ok)n++;});document.getElementById('empty').style.display=n?'none':'block';document.getElementById('mapCount').textContent=String(n).padStart(2,'0')+' MAPAS';}
+ search.addEventListener('input',filter);document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';filter();});
+ document.getElementById('back').addEventListener('click',()=>{gameView.style.display='none';catalog.style.display='block';document.getElementById('gameContainer').innerHTML='';instance=null;currentMap='';});
  document.getElementById('restart').addEventListener('click',()=>{if(currentMap)start(currentMap);});
  document.getElementById('fullscreen').addEventListener('click',()=>{const el=document.getElementById('stage');if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});});
- function key(k,t){const c=document.querySelector('#gameContainer canvas')||document;try{c.focus()}catch(e){}c.dispatchEvent(new KeyboardEvent(t,{key:k===' '?' ':k,code:k===' '?'Space':k,bubbles:true,cancelable:true}));}
- document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();key(k,'keydown')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>key(k,'keyup')));});
+ function sendKey(k,t){const c=document.querySelector('#gameContainer canvas')||document;try{c.focus()}catch(e){}c.dispatchEvent(new KeyboardEvent(t,{key:k===' '?' ':k,code:k===' '?'Space':k,bubbles:true,cancelable:true}));}
+ document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();sendKey(k,'keydown')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>sendKey(k,'keyup')));});
  document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault()},{passive:false});
- let touch=null;const stage=document.getElementById('stage');stage.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY}},{passive:true});
- stage.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;touch=null;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;const k=Math.abs(dx)>Math.abs(dy)?(dx<0?'ArrowLeft':'ArrowRight'):(dy<0?'ArrowUp':'ArrowDown');key(k,'keydown');setTimeout(()=>key(k,'keyup'),110)},{passive:true});
+ let touch=null;const stage=document.getElementById('stage');stage.addEventListener('touchstart',e=>{if(e.target.closest('.controls'))return;const t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY}},{passive:true});
+ stage.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;touch=null;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;const k=Math.abs(dx)>Math.abs(dy)?(dx<0?'ArrowLeft':'ArrowRight'):(dy<0?'ArrowUp':'ArrowDown');sendKey(k,'keydown');setTimeout(()=>sendKey(k,'keyup'),110)},{passive:true});
+ document.getElementById('home').addEventListener('click',e=>{e.preventDefault();if(gameView.style.display==='block'){gameView.style.display='none';catalog.style.display='block';}});
 })();
 </script>
 </body></html>

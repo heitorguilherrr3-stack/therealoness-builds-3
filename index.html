@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:#74839b;font-size:1
   if(window.UnityLoader&&typeof window.UnityLoader.instantiate==='function')return Promise.resolve(window.UnityLoader);
   if(loaderPromise)return loaderPromise;
   loaderPromise=new Promise((resolve,reject)=>{
-   const script=document.createElement('script');script.src=BASE+'UnityLoader.js?v=20192fix';
+   const script=document.createElement('script');script.src=BASE+'UnityLoader.js?v=20192fix2';
    script.onload=()=>{if(window.UnityLoader&&typeof window.UnityLoader.instantiate==='function')resolve(window.UnityLoader);else reject(new Error('O UnityLoader foi baixado, mas não expôs a função instantiate.'));};
    script.onerror=()=>reject(new Error('Falha ao baixar '+script.src));
    document.head.appendChild(script);

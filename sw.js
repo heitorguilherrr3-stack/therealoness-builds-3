@@ -12,7 +12,7 @@ self.addEventListener('fetch',event=>{
  const bucket=same?CACHE:IMAGE_CACHE;
  event.respondWith(caches.open(bucket).then(async cache=>{
   const cached=await cache.match(req);if(cached)return cached;
-  try{const response=await fetch(req);if(response.ok||response.type==='opaque'){cache.put(req,response.clone()).catch(()=>{});}return response;}
+  try{const response=await fetch(req);if(response.ok||response.type==='opaque'){await cache.put(req,response.clone()).catch(()=>{});}return response;}
   catch(error){const fallback=await cache.match(req);if(fallback)return fallback;throw error;}
  }));
 });
